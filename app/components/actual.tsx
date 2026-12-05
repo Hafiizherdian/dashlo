@@ -217,6 +217,12 @@ export default function Actual({ theme }: Props) {
     accentBorder: isDark ? 'rgba(34,197,94,0.30)' : 'rgba(28,151,6,0.25)',
     rowAlt:       isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.018)',
     bgSubtle2:    t.tableAlt,
+
+    // Teks & border di atas background kuning (tableHead / tableAlt)
+    onYellow:     '#451a03',
+    onYellowSub:  '#78350f',
+    onYellowMute: '#92400e',
+    yBorder:      'rgba(120,53,15,0.25)',
   };
 
   const selectStyle: React.CSSProperties = {
@@ -270,13 +276,13 @@ export default function Actual({ theme }: Props) {
   // Desktop styles
   const thFactory: React.CSSProperties = {
     background:    C.bgSubtle,
-    borderBottom:  `1px solid ${C.border}`,
-    borderRight:   `1px solid ${C.border}`,
+    borderBottom:  `1px solid ${C.yBorder}`,
+    borderRight:   `1px solid ${C.yBorder}`,
     padding:       '5px 10px',
     fontSize:      9,
     fontWeight:    700,
     fontFamily:    FONT_MONO,
-    color:         C.textMuted,
+    color:         C.onYellow,
     textAlign:     'center',
     letterSpacing: '0.08em',
     textTransform: 'uppercase',
@@ -288,12 +294,12 @@ export default function Actual({ theme }: Props) {
 
   const thProduct: React.CSSProperties = {
     background:    C.bgSubtle,
-    borderBottom:  `2px solid ${C.borderCard}`,
-    borderRight:   `1px solid ${C.border}`,
+    borderBottom:  `2px solid ${C.yBorder}`,
+    borderRight:   `1px solid ${C.yBorder}`,
     padding:       '5px 8px',
     fontSize:      10,
     fontWeight:    500,
-    color:         C.textSub,
+    color:         C.onYellow,
     textAlign:     'center',
     maxWidth:      96,
     minWidth:      72,
@@ -310,18 +316,18 @@ export default function Actual({ theme }: Props) {
     position:     'sticky',
     left:         0,
     background:   C.bgSubtle,
-    borderRight:  `1px solid ${C.borderCard}`,
+    borderRight:  `1px solid ${C.yBorder}`,
     zIndex:       5,
     padding:      '6px 14px',
     textAlign:    'left',
     top:          0,
-    borderBottom: `1px solid ${C.border}`,
+    borderBottom: `1px solid ${C.yBorder}`,
   };
 
   const thCorner2: React.CSSProperties = {
     ...thCorner,
     top:          29,
-    borderBottom: `2px solid ${C.borderCard}`,
+    borderBottom: `2px solid ${C.yBorder}`,
     zIndex:       6,
   };
 
@@ -330,16 +336,16 @@ export default function Actual({ theme }: Props) {
     left:          0,
     zIndex:        1,
     background:    C.bgSubtle,
-    borderBottom:  `1px solid ${C.borderCard}`,
+    borderBottom:  `1px solid ${C.yBorder}`,
     padding:       '6px 14px',
     fontSize:      10,
     fontWeight:    700,
     fontFamily:    FONT_MONO,
-    color:         C.textMuted,
+    color:         C.onYellow,
     letterSpacing: '0.08em',
     textTransform: 'uppercase',
     whiteSpace:    'nowrap',
-    borderRight:   `1px solid ${C.borderCard}`,
+    borderRight:   `1px solid ${C.yBorder}`,
   };
 
   const tdArea: React.CSSProperties = {
@@ -363,7 +369,7 @@ export default function Actual({ theme }: Props) {
     padding:       '3px 14px 3px 36px',
     fontSize:      10,
     fontFamily:    FONT_MONO,
-    color:         C.textMuted,
+    color:         C.text,
     letterSpacing: '0.04em',
     whiteSpace:    'nowrap',
   });
@@ -383,8 +389,8 @@ export default function Actual({ theme }: Props) {
 
   const tdBlank = (isRegionalRow: boolean): React.CSSProperties => ({
     background:   isRegionalRow ? C.bgSubtle : C.bg,
-    borderBottom: `1px solid ${isRegionalRow ? C.borderCard : C.border}`,
-    borderRight:  `1px solid ${C.border}`,
+    borderBottom: `1px solid ${isRegionalRow ? C.yBorder : C.border}`,
+    borderRight:  `1px solid ${isRegionalRow ? C.yBorder : C.border}`,
   });
 
   if (isMobile === null) return null;
@@ -495,7 +501,7 @@ export default function Actual({ theme }: Props) {
                 display:       'flex',
                 alignItems:    'center',
                 gap:           5,
-                background:    filterOpen ? C.accentBg : 'C.accentBg + 20%',
+                background:    filterOpen ? C.accentBg : 'transparent',
                 border:        `1px solid ${filterOpen ? C.accentBorder : C.borderInput}`,
                 borderRadius:  6,
                 color:         filterOpen ? C.accentText : C.textMuted,
@@ -627,10 +633,10 @@ export default function Actual({ theme }: Props) {
                 fontWeight:    700,
                 letterSpacing: '0.10em',
                 textTransform: 'uppercase',
-                color:         C.textFaint,
+                color:         C.onYellowSub,
                 background:    C.bgSubtle,
-                borderTop:     `1px solid ${C.borderCard}`,
-                borderBottom:  `1px solid ${C.border}`,
+                borderTop:     `1px solid ${C.yBorder}`,
+                borderBottom:  `1px solid ${C.yBorder}`,
               }}>
                 {regional}
               </div>
@@ -721,10 +727,10 @@ export default function Actual({ theme }: Props) {
                                 padding:       '6px 10px',
                                 fontSize:      9,
                                 fontWeight:    700,
-                                color:         C.textFaint,
+                                color:         C.onYellowSub,
                                 textAlign:     'left',
-                                borderBottom:  `1px solid ${C.borderCard}`,
-                                borderRight:   `1px solid ${C.borderCard}`,
+                                borderBottom:  `1px solid ${C.yBorder}`,
+                                borderRight:   `1px solid ${C.yBorder}`,
                                 whiteSpace:    'nowrap',
                                 letterSpacing: '0.06em',
                                 textTransform: 'uppercase',
@@ -741,10 +747,10 @@ export default function Actual({ theme }: Props) {
                                   padding:      '6px 10px',
                                   fontSize:     10,
                                   fontWeight:   500,
-                                  color:        C.textSub,
+                                  color:        C.onYellow,
                                   textAlign:    'center',
-                                  borderBottom: `1px solid ${C.borderCard}`,
-                                  borderRight:  `1px solid ${C.border}`,
+                                  borderBottom: `1px solid ${C.yBorder}`,
+                                  borderRight:  `1px solid ${C.yBorder}`,
                                   whiteSpace:   'nowrap',
                                   minWidth:     80,
                                 }}>
@@ -764,11 +770,11 @@ export default function Actual({ theme }: Props) {
                                   <td style={{
                                     padding:       '5px 10px',
                                     fontSize:      10,
-                                    color:         C.textSub,
+                                    color:         C.onYellow,
                                     letterSpacing: '0.04em',
                                     whiteSpace:    'nowrap',
-                                    borderBottom:  `1px solid ${C.border}`,
-                                    borderRight:   `1px solid ${C.borderCard}`,
+                                    borderBottom:  `1px solid ${C.yBorder}`,
+                                    borderRight:   `1px solid ${C.yBorder}`,
                                     background:    C.bgSubtle2,
                                     fontWeight:    500,
                                     position:      'sticky',
@@ -914,7 +920,7 @@ export default function Actual({ theme }: Props) {
           <thead>
             <tr>
               <th style={thCorner}>
-                <span style={{ fontSize: 9, fontFamily: FONT_MONO, color: C.textFaint, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: 9, fontFamily: FONT_MONO, color: C.onYellowSub, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Area &amp; Agen
                 </span>
               </th>
@@ -924,7 +930,7 @@ export default function Actual({ theme }: Props) {
                   colSpan={products.length}
                   style={{
                     ...thFactory,
-                    borderLeft: `2px solid ${C.borderCard}`,
+                    borderLeft: `2px solid ${C.yBorder}`,
                     background: gi % 2 === 0 ? C.bgSubtle : C.bgSubtle2,
                   }}
                 >
@@ -939,7 +945,7 @@ export default function Actual({ theme }: Props) {
                 return (
                   <th key={p.id} style={{
                     ...thProduct,
-                    borderLeft: isFirstInGroup ? `2px solid ${C.borderCard}` : undefined,
+                    borderLeft: isFirstInGroup ? `2px solid ${C.yBorder}` : undefined,
                   }}>
                     {p.name}
                   </th>

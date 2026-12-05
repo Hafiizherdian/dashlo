@@ -20,8 +20,8 @@ export const tk = {
     textFaint: 'rgba(255,255,255,0.13)',
     textNav: 'rgba(255,255,255,0.36)',
     // SOLID opaque — wajib untuk elemen position:sticky agar tidak tembus konten di bawahnya
-    tableHead: '#111318',          // was: rgba(255,255,255,0.02)
-    tableAlt:  '#0f1117',          // was: rgba(255,255,255,0.015)
+    tableHead: '#fde68a',          // was: rgba(255,255,255,0.02)
+    tableAlt:  '#fde68a',          // was: rgba(255,255,255,0.015)
     navActiveBg: 'rgba(28,151,6,0.11)',
     navActiveText: '#4ade80',
     navActiveDot: '#1c9706',
@@ -67,8 +67,8 @@ export const tk = {
     textFaint: '#cbd5e1',
     textNav: '#64748b',
     // SOLID opaque — sudah solid, tableAlt diperbaiki dari rgba ke solid
-    tableHead: '#f8fafc',          // sudah solid, tidak berubah
-    tableAlt:  '#f1f5f9',          // was: rgba(0,0,0,0.012)
+    tableHead: '#fde68a',          // sudah solid, tidak berubah
+    tableAlt:  '#fde68a',          // was: rgba(0,0,0,0.012)
     navActiveBg: 'rgba(28,151,6,0.07)',
     navActiveText: '#15803d',
     navActiveDot: '#1c9706',
