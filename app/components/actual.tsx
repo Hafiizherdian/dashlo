@@ -1115,7 +1115,7 @@ export default function Actual({ theme }: Props) {
           )}
 
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 10, fontFamily: FONT_MONO, color: C.textFaint, letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: 10, fontFamily: FONT_MONO, color: C.text, letterSpacing: '0.04em' }}>
               {colProducts.length} produk · {totalArea} area
               {lastUpdated && <> · update {fmtDate(lastUpdated)}</>}
             </span>
