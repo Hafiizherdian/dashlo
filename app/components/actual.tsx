@@ -259,7 +259,7 @@ export default function Actual({ theme }: Props) {
     setFilterAgentType('');
   }
 
-  // ── Design tokens ──────────────────────────────────────────────────────────
+  // Design tokens
   const C = {
     bg:           t.cardbg,
     bgSubtle:     t.tableHead,
@@ -516,7 +516,7 @@ export default function Actual({ theme }: Props) {
     borderRight:  `1px solid ${isRegionalRow ? C.yBorder : C.border}`,
   });
 
-  // ── Early states ───────────────────────────────────────────────────────────
+  // Early states
   if (isMobile === null) return null;
 
   if (loading && !data) {
@@ -650,9 +650,7 @@ export default function Actual({ theme }: Props) {
     </div>
   );
 
-  // ══════════════════════════════════════════════════════════════════════════
   // MOBILE LAYOUT
-  // ══════════════════════════════════════════════════════════════════════════
   if (isMobile) {
     const allVisibleAreaIds = [...regionalGroups.values()].flat().map(a => a.area_id);
     const allOpen = allVisibleAreaIds.length > 0 && allVisibleAreaIds.every(id => expandedIds.includes(id));
@@ -661,7 +659,7 @@ export default function Actual({ theme }: Props) {
       <div style={{ width: '100%', fontFamily: FONT_SANS, display: 'flex', flexDirection: 'column', background: C.bg }}>
         <style>{css}</style>
 
-        {/* ── Top bar sticky ───────────────────────────────────────────── */}
+        {/* Top bar sticky */}
         <div style={{
           position:     'sticky',
           top:          0,
@@ -792,7 +790,7 @@ export default function Actual({ theme }: Props) {
 
         {staleNotice}
 
-        {/* ── Area list ────────────────────────────────────────────────── */}
+        {/* Area list */}
         <div style={{ opacity: refreshing ? 0.6 : 1, transition: 'opacity .15s' }}>
           {[...regionalGroups.entries()].map(([regional, areas]) => {
             const regCollapsed = collapsedRegionals.includes(regional);
@@ -906,8 +904,10 @@ export default function Actual({ theme }: Props) {
                                       </div>
                                       <div style={{
                                         display: 'grid',
-                                        gridTemplateColumns: 'repeat(auto-fill, minmax(86px, 1fr))',
-                                        gap: '8px 10px',
+                                        // 4 kolom tetap: WBP RBP CBP DBP / Pita Cukai HJE Tarif HPP
+                                        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                                        gap: '10px 6px',
+                                        alignItems: 'start',
                                       }}>
                                         {activeFieldDefs.map(({ key, label }) => {
                                           const val = fmt(row[key]);
@@ -959,7 +959,7 @@ export default function Actual({ theme }: Props) {
           )}
         </div>
 
-        {/* ── Bottom sheet filter ──────────────────────────────────────── */}
+        {/* Bottom sheet filter */}
         {filterOpen && (
           <div
             role="dialog"
@@ -1050,16 +1050,14 @@ export default function Actual({ theme }: Props) {
     );
   }
 
-  // ══════════════════════════════════════════════════════════════════════════
   // DESKTOP LAYOUT
-  // ══════════════════════════════════════════════════════════════════════════
-  const colCount = colProducts.length + 1;
+    const colCount = colProducts.length + 1;
 
   return (
     <div style={{ width: '100%', fontFamily: FONT_SANS, display: 'flex', flexDirection: 'column' }}>
       <style>{css}</style>
 
-      {/* ── Toolbar ────────────────────────────────────────────────────────── */}
+      {/* Toolbar */}
       <div style={{
         display:       'flex',
         flexDirection: 'column',
@@ -1163,7 +1161,7 @@ export default function Actual({ theme }: Props) {
 
       {staleNotice}
 
-      {/* ── Tabel ──────────────────────────────────────────────────────────── */}
+      {/* Tabel */}
       <div
         className="hg-table-wrap"
         style={{
