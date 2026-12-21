@@ -955,7 +955,7 @@ export default function Actual({ theme }: Props) {
 
           {lastUpdated && regionalGroups.size > 0 && (
             <div style={{ padding: '14px', textAlign: 'center', fontSize: 10, fontFamily: FONT_MONO, color: C.text }}>
-              Pembaruan terakhir {fmtDate(lastUpdated)}
+              Update terakhir {fmtDate(lastUpdated)}
             </div>
           )}
         </div>
