@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { tk } from '@/lib/theme';
 
 type Theme = 'light' | 'dark';
@@ -960,12 +961,12 @@ export default function Actual({ theme }: Props) {
         </div>
 
         {/* Bottom sheet filter */}
-        {filterOpen && (
+        {filterOpen && createPortal(
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Filter harga"
-            style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'flex-end' }}
+            style={{ position: 'fixed', inset: 0, zIndex: 2147483000, display: 'flex', alignItems: 'flex-end', fontFamily: FONT_SANS }}
           >
             <div
               onClick={() => setFilterOpen(false)}
@@ -975,9 +976,9 @@ export default function Actual({ theme }: Props) {
             <div
               className="hg-anim"
               style={{
-                position: 'relative', width: '100%', maxHeight: '85vh', overflowY: 'auto',
+                position: 'relative', width: '100%', maxHeight: '85dvh', overflowY: 'auto',
                 background: C.bg, borderRadius: '16px 16px 0 0', borderTop: `1px solid ${C.borderCard}`,
-                animation: 'hg-sheet .22s ease', paddingBottom: 'env(safe-area-inset-bottom)',
+                animation: 'hg-sheet .22s ease',
               }}
             >
               <div style={{
@@ -1022,7 +1023,7 @@ export default function Actual({ theme }: Props) {
 
               <div style={{
                 position: 'sticky', bottom: 0, background: C.bg, borderTop: `1px solid ${C.border}`,
-                padding: '10px 16px', display: 'flex', gap: 8,
+                padding: '10px 16px calc(10px + env(safe-area-inset-bottom))', display: 'flex', gap: 8,
               }}>
                 <button
                   onClick={resetFilters}
@@ -1044,7 +1045,8 @@ export default function Actual({ theme }: Props) {
                 </button>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </div>
     );
